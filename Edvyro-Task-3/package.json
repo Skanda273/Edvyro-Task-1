@@ -1,0 +1,28 @@
+{
+  "name": "edvyro-secure-internship-app",
+  "version": "1.0.0",
+  "description": "Full-stack internship board integrating an accessible frontend with a hardened Express + SQLite API, validation, rate limiting, and integration tests.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/db/seed.js",
+    "test": "node --test tests/integration.test.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "sqlite",
+    "security",
+    "full-stack",
+    "integration-tests"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2"
+  }
+}
