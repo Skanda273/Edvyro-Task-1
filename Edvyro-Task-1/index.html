@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive, accessible internship board built with semantic HTML, modern CSS, and vanilla JavaScript without frameworks.">
+  <title>InternBoard — Responsive Internship Board</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to internship listings</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            <path d="M2 13h20"></path>
+          </svg>
+        </span>
+        <div>
+          <h1 class="site-title">InternBoard</h1>
+          <p class="site-subtitle">Accessible internship listings across engineering, design, product, and data.</p>
+        </div>
+      </div>
+
+      <dl class="header-metrics" aria-label="Board summary">
+        <div class="metric-pill">
+          <dt>Open Roles</dt>
+          <dd id="total-roles-count">0</dd>
+        </div>
+        <div class="metric-pill">
+          <dt>Saved</dt>
+          <dd id="header-saved-count">0</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <section class="controls-panel" aria-labelledby="filters-heading">
+      <h2 id="filters-heading" class="sr-only">Search and filter internships</h2>
+
+      <form class="filters-form" id="filters-form" onsubmit="return false;">
+        <div class="search-field">
+          <label for="search-input" class="field-label">
+            Search roles, companies, or skills
+          </label>
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="search-input"
+              name="search"
+              class="text-input"
+              placeholder="e.g. Frontend, Figma, Python, Remote..."
+              autocomplete="off"
+              maxlength="80"
+              aria-describedby="search-hint"
+            >
+            <button
+              type="button"
+              id="clear-search-btn"
+              class="clear-search-btn"
+              aria-label="Clear search query"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+          <p id="search-hint" class="field-hint">
+            Tip: Press <kbd>/</kbd> to focus search, or filter by domain and work mode.
+          </p>
+        </div>
+
+        <div class="select-grid">
+          <div class="select-field">
+            <label for="domain-filter" class="field-label">Domain</label>
+            <select id="domain-filter" name="domain" class="select-input">
+              <option value="all">All domains</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Design">Design</option>
+              <option value="Data & AI">Data &amp; AI</option>
+              <option value="Product">Product</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+            </select>
+          </div>
+
+          <div class="select-field">
+            <label for="mode-filter" class="field-label">Work Mode</label>
+            <select id="mode-filter" name="mode" class="select-input">
+              <option value="all">All modes</option>
+              <option value="Remote">Remote</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="On-site">On-site</option>
+            </select>
+          </div>
+
+          <div class="select-field">
+            <label for="sort-select" class="field-label">Sort by</label>
+            <select id="sort-select" name="sort" class="select-input">
+              <option value="featured">Featured first</option>
+              <option value="stipend-desc">Highest stipend</option>
+              <option value="deadline-asc">Deadline soonest</option>
+              <option value="duration-asc">Shortest duration</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button
+              type="button"
+              id="saved-only-btn"
+              class="btn btn-toggle"
+              aria-pressed="false"
+            >
+              Saved only (<span id="saved-only-count">0</span>)
+            </button>
+            <button
+              type="button"
+              id="reset-filters-btn"
+              class="btn btn-ghost"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="domain-chips" role="group" aria-label="Quick domain filters" id="domain-chips">
+        <button type="button" class="chip-btn is-active" data-domain="all" aria-pressed="true">All</button>
+        <button type="button" class="chip-btn" data-domain="Engineering" aria-pressed="false">Engineering</button>
+        <button type="button" class="chip-btn" data-domain="Design" aria-pressed="false">Design</button>
+        <button type="button" class="chip-btn" data-domain="Data & AI" aria-pressed="false">Data &amp; AI</button>
+        <button type="button" class="chip-btn" data-domain="Product" aria-pressed="false">Product</button>
+        <button type="button" class="chip-btn" data-domain="Marketing" aria-pressed="false">Marketing</button>
+        <button type="button" class="chip-btn" data-domain="Cybersecurity" aria-pressed="false">Cybersecurity</button>
+      </div>
+    </section>
+
+    <section class="board-section" aria-labelledby="listings-heading">
+      <div class="board-header">
+        <h2 id="listings-heading" class="section-heading">Open Internships</h2>
+        <p id="results-status" class="results-status" role="status" aria-live="polite">
+          Loading internships…
+        </p>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading-state" class="state-card" aria-live="polite">
+        <div class="spinner" aria-hidden="true"></div>
+        <h3 class="state-title">Loading internships…</h3>
+        <p class="state-message">Fetching the latest opportunities for you.</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="error-state" class="state-card state-card--error" role="alert" hidden>
+        <div class="state-icon state-icon--error" aria-hidden="true">!</div>
+        <h3 class="state-title">Unable to load internships</h3>
+        <p id="error-message" class="state-message">
+          Something went wrong while fetching the internship records. Please try again.
+        </p>
+        <button type="button" id="retry-load-btn" class="btn btn-primary">
+          Retry loading
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="state-card state-card--empty" hidden>
+        <div class="state-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </div>
+        <h3 class="state-title">No matching internships found</h3>
+        <p id="empty-message" class="state-message">
+          Try clearing a filter or searching for a broader role or skill.
+        </p>
+        <button type="button" id="empty-reset-btn" class="btn btn-primary">
+          Clear all filters
+        </button>
+      </div>
+
+      <!-- Validation Error Banner (e.g. invalid query characters) -->
+      <div id="validation-banner" class="validation-banner" role="alert" hidden>
+        <span id="validation-message"></span>
+        <button type="button" id="clear-validation-btn" class="btn btn-ghost btn-sm">Clear search</button>
+      </div>
+
+      <!-- Internship Cards Grid -->
+      <div
+        id="internship-grid"
+        class="internship-grid"
+        aria-label="Internship listings"
+      ></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        Built with semantic HTML, responsive CSS, and vanilla JavaScript &mdash; zero frameworks.
+      </p>
+      <div class="footer-actions">
+        <button type="button" id="simulate-error-btn" class="link-btn">
+          Test error state
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Internship Details Modal -->
+  <dialog id="detail-modal" class="detail-modal" aria-labelledby="modal-title" aria-describedby="modal-summary">
+    <div class="modal-shell">
+      <header class="modal-header">
+        <div>
+          <span id="modal-domain" class="badge"></span>
+          <h2 id="modal-title" class="modal-title"></h2>
+          <p id="modal-company" class="modal-company"></p>
+        </div>
+        <button
+          type="button"
+          id="modal-close-btn"
+          class="modal-close-btn"
+          aria-label="Close internship details"
+        >
+          &times;
+        </button>
+      </header>
+
+      <div class="modal-body">
+        <dl id="modal-meta" class="modal-meta"></dl>
+        <p id="modal-summary" class="modal-summary"></p>
+
+        <section class="modal-section" aria-labelledby="modal-resp-heading">
+          <h3 id="modal-resp-heading" class="modal-subheading">What you will do</h3>
+          <ul id="modal-responsibilities" class="modal-list"></ul>
+        </section>
+
+        <section class="modal-section" aria-labelledby="modal-req-heading">
+          <h3 id="modal-req-heading" class="modal-subheading">What we look for</h3>
+          <ul id="modal-requirements" class="modal-list"></ul>
+        </section>
+
+        <section class="modal-section" aria-labelledby="modal-skills-heading">
+          <h3 id="modal-skills-heading" class="modal-subheading">Skills</h3>
+          <ul id="modal-skills" class="skills-list"></ul>
+        </section>
+
+        <div id="modal-apply-status" class="apply-status" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" id="modal-save-btn" class="btn btn-toggle" aria-pressed="false">
+          Save role
+        </button>
+        <button type="button" id="modal-apply-btn" class="btn btn-primary">
+          Apply now
+        </button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="data/internships-fallback.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
